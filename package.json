@@ -1,0 +1,12 @@
+{
+  "name": "ikigai-website",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "cd react-app && npm run dev",
+    "build": "cd react-app && npm install && npm run build && cd .. && node -e \"const fs=require('fs'); const path=require('path'); const src=path.join(__dirname,'react-app/dist'); const dst=path.join(__dirname,'dist'); if(fs.existsSync(dst)) fs.rmSync(dst,{recursive:true}); fs.cpSync(src,dst,{recursive:true});\"",
+    "preview": "cd react-app && npm run preview",
+    "lint": "cd react-app && npm run lint"
+  }
+}

@@ -1,0 +1,409 @@
+/* Featured Event Slider */
+.featured-event-wrapper {
+  padding-top: 20px;
+  /* Optional top spacing */
+  margin-bottom: 60px;
+  /* 30px to offset banner's negative margin, plus 30px visible gap */
+  background-color: transparent;
+}
+
+.featured-event-slider {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  background-color: transparent;
+  border-radius: 24px 24px 0 0;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Scrolling Text Marquee */
+.slider-marquee-bar {
+  width: 100%;
+  background: linear-gradient(90deg, #064e3b 0%, #1a4332 50%, #064e3b 100%);
+  color: #fff;
+  padding: 14px 0;
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 3px solid #76b82d;
+  /* ILA Green Accent */
+  box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.marquee-content {
+  display: inline-block;
+  animation: marquee 25s linear infinite;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+.marquee-content span {
+  padding-right: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.highlight-text {
+  color: #fbbf24;
+  /* Gold Highlight */
+  font-weight: 800;
+  padding-left: 5px;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.featured-event-slider .carousel-item {
+  position: relative;
+  width: 100%;
+}
+
+.featured-event-slider .carousel-item img {
+  width: 100%;
+  height: auto;
+  max-height: 85vh;
+  /* Responsive height limit */
+  object-fit: contain;
+  /* Full size, no fading/cropping */
+  display: block;
+  margin: 0 auto;
+}
+
+.featured-slider-actions {
+  position: absolute;
+  bottom: 75px;
+  /* Safely above the marquee bar */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.btn-register-pulse {
+  display: inline-block;
+  background: linear-gradient(135deg, #e53935 0%, #b71c1c 100%);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 14px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.7);
+  animation: pulse-red 2s infinite;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.btn-register-pulse:hover {
+  background: linear-gradient(135deg, #b71c1c 0%, #e53935 100%);
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.05);
+}
+
+@keyframes pulse-red {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 15px rgba(229, 57, 53, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(229, 57, 53, 0);
+  }
+}
+
+/* Custom controls for better visibility */
+.featured-event-slider .carousel-control-prev,
+.featured-event-slider .carousel-control-next {
+  width: 8%;
+  opacity: 0.8;
+}
+
+.featured-event-slider .carousel-control-prev:hover,
+.featured-event-slider .carousel-control-next:hover {
+  opacity: 1;
+}
+
+.featured-event-slider .carousel-control-prev-icon,
+.featured-event-slider .carousel-control-next-icon {
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  background-size: 24px;
+}
+
+.featured-event-slider .carousel-indicators {
+  margin-bottom: 55px;
+  /* Safely above the marquee bar */
+}
+
+.featured-event-slider .carousel-indicators [data-bs-target] {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: none;
+  margin: 0 5px;
+}
+
+.featured-event-slider .carousel-indicators .active {
+  background-color: #76b82d;
+  /* ILA Green */
+}
+
+/* Responsive Adjustments for Small Devices */
+@media (max-width: 768px) {
+  .featured-event-wrapper {
+    padding: 0;
+  }
+
+  .featured-event-slider {
+    box-shadow: none;
+    width: 100%;
+    background-color: transparent;
+  }
+
+  .featured-slider-actions {
+    bottom: 50px;
+    /* Position safely above mobile marquee */
+  }
+
+  .btn-register-pulse {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    border-radius: 30px;
+  }
+
+  .featured-event-slider .carousel-item img {
+    height: auto;
+    /* Let the image height adapt naturally to prevent black spaces */
+    max-height: none;
+    object-fit: contain;
+    padding: 0;
+    /* Remove padding to avoid background bleeding */
+  }
+
+  .slider-marquee-bar {
+    padding: 6px 0;
+    margin-top: 0;
+    /* Attach directly on mobile */
+  }
+
+  .marquee-content span {
+    font-size: 0.8rem;
+    padding-right: 30px;
+  }
+
+  .featured-event-slider .carousel-control-prev,
+  .featured-event-slider .carousel-control-next {
+    width: 12%;
+    /* Good tap area */
+  }
+
+  .featured-event-slider .carousel-control-prev-icon,
+  .featured-event-slider .carousel-control-next-icon {
+    width: 32px;
+    height: 32px;
+    background-size: 14px;
+    background-color: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .featured-event-slider .carousel-indicators {
+    margin-bottom: 35px;
+    /* Above mobile marquee */
+  }
+
+  .featured-event-slider .carousel-indicators [data-bs-target] {
+    width: 6px;
+    height: 6px;
+    margin: 0 4px;
+  }
+}
+
+@media (max-width: 576px) {
+  .featured-event-slider .carousel-item img {
+    height: auto;
+  }
+
+  .featured-slider-actions {
+    bottom: 45px;
+  }
+
+  .btn-register-pulse {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+  }
+
+  .featured-event-slider .carousel-indicators {
+    margin-bottom: 30px;
+  }
+}
+
+/* ILA Discover Button on Slide 2 */
+.carousel-caption-overlay {
+  position: absolute;
+  bottom: 80px;
+  /* Above marquee */
+  right: 60px;
+  /* Positioned on the right side */
+  z-index: 25;
+  text-align: right;
+}
+
+.btn-ila-discover {
+  display: inline-block;
+  background: linear-gradient(135deg, #76b82d 0%, #2d6a4f 100%);
+  /* Solid Green Gradient */
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 15px 45px;
+  border-radius: 0 30px 0 30px;
+  /* Kept the creative asymmetric shape */
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 2.5px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.btn-ila-discover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #76b82d, #2d6a4f);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+  /* Creative angle */
+}
+
+.btn-ila-discover:hover::before {
+  left: 0;
+}
+
+.btn-ila-discover:hover {
+  color: #ffffff;
+  border-color: #76b82d;
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 15px 35px rgba(118, 184, 45, 0.3);
+}
+
+.btn-ila-discover i {
+  margin-left: 10px;
+  transition: transform 0.4s ease;
+}
+
+.btn-ila-discover:hover i {
+  transform: translateX(8px);
+}
+
+/* Charity Button on Slide 3 */
+.btn-charity-discover {
+  display: inline-block;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  /* Solid Blue Gradient */
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 15px 45px;
+  border-radius: 30px 0 30px 0;
+  /* Asymmetric opposite to ILA */
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 2.5px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.btn-charity-discover:hover {
+  color: #ffffff;
+  border-color: #0284c7;
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 15px 35px rgba(2, 132, 199, 0.3);
+}
+
+.btn-charity-discover i {
+  margin-left: 10px;
+  transition: transform 0.4s ease;
+}
+
+.btn-charity-discover:hover i {
+  transform: translateX(8px);
+}
+
+@media (max-width: 768px) {
+  .carousel-caption-overlay {
+    bottom: 60px;
+    right: 20px !important;
+    left: auto !important;
+    transform: none !important;
+    text-align: right;
+    width: auto;
+  }
+  .btn-ila-discover {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+  }
+  .btn-charity-discover {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    border-radius: 0 15px 0 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-caption-overlay {
+    bottom: 45px;
+    right: 12px !important;
+  }
+  .btn-ila-discover {
+    padding: 6px 16px;
+    font-size: 0.75rem;
+  }
+  .btn-charity-discover {
+    padding: 6px 16px;
+    font-size: 0.75rem;
+  }
+}

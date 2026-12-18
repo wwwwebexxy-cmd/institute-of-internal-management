@@ -1,0 +1,212 @@
+/* Responsive styles for the Gallery page */
+
+.img-gallery {
+  margin-top: 40px;
+  padding-bottom: 56px;
+}
+
+.img-gallery .gallery-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: #dceee9;
+  overflow: hidden;
+  border-radius: 18px;
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.img-gallery .gallery-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  transition: transform 0.3s ease;
+}
+
+.img-gallery .gallery-caption-chip {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(18, 43, 35, 0.78);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .img-gallery .gallery-card:hover .gallery-img {
+    transform: scale(1.04);
+  }
+
+  .img-gallery .gallery-card:hover .gallery-caption-chip,
+  .img-gallery .gallery-card:focus-visible .gallery-caption-chip {
+    opacity: 1;
+  }
+}
+
+/* Lightbox Modal */
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 22, 18, 0.94);
+  backdrop-filter: blur(6px);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 16px 24px;
+}
+
+.gallery-lightbox-stage {
+  position: relative;
+  max-width: 1040px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-lightbox-img {
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-lightbox-meta {
+  margin-top: 14px;
+  text-align: center;
+  color: #e3f3ef;
+  font-size: 0.92rem;
+  font-weight: 600;
+  max-width: 90vw;
+}
+
+.gallery-lightbox-count {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.gallery-lightbox-close,
+.gallery-lightbox-nav {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.gallery-lightbox-close:hover,
+.gallery-lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.gallery-lightbox-close {
+  top: 14px;
+  right: 14px;
+}
+
+.gallery-lightbox-prev {
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gallery-lightbox-next {
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Tablet and large-phone screens */
+@media only screen and (max-width: 991px) {
+  .img-gallery {
+    margin-top: 28px;
+    padding-bottom: 40px;
+  }
+}
+
+/* Mobile screens */
+@media only screen and (max-width: 767px) {
+  .breadcumb-area-gallery {
+    padding: 64px 16px 54px !important;
+    border-radius: 20px;
+  }
+
+  .breadcumb-area-gallery .breadcumb-content h1 {
+    font-size: clamp(1.5rem, 6.2vw, 2rem);
+    margin-bottom: 0;
+    line-height: 1.25;
+  }
+
+  .img-gallery {
+    margin-top: 16px;
+    padding-bottom: 28px;
+  }
+
+  .img-gallery .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .img-gallery .gallery-card {
+    border-radius: 12px;
+  }
+
+  .gallery-lightbox {
+    padding: 56px 10px 20px;
+  }
+
+  .gallery-lightbox-img {
+    max-height: 68vh;
+    border-radius: 10px;
+  }
+
+  .gallery-lightbox-nav {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+
+  .gallery-lightbox-prev {
+    left: calc(50% - 56px);
+  }
+
+  .gallery-lightbox-next {
+    right: calc(50% - 56px);
+  }
+
+  .gallery-lightbox-meta {
+    margin-bottom: 52px;
+    font-size: 0.85rem;
+  }
+}
