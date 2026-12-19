@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { courses, posterProgramSlugs } from './data/courses';
 import './App.css';
 
@@ -10,10 +10,6 @@ const address = 'Moolakkal, Tanur P.O., Malappuram District, Kerala 676302';
 const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Institute+of+International+Safety+Management+Studies+Moolakkal+Tanur+Kerala';
 const whatsApp = `https://wa.me/91${phone1}?text=${encodeURIComponent('Hello IISMS, I would like to know more about your courses.')}`;
 
-function courseFromPath(pathname) {
-  return courses.find((course) => pathname === `/courses/${course.slug}`);
-}
-
 function courseEnquiryUrl(course) {
   const details = [
     'Hello IISMS, I would like to enquire about this course.',
@@ -22,7 +18,6 @@ function courseEnquiryUrl(course) {
     ...(course.mode ? [`Mode: ${course.mode}`] : []),
     ...(course.eligibility ? [`Eligibility: ${course.eligibility}`] : []),
     ...(course.topics ? [`Key topics: ${course.topics.join(', ')}`] : []),
-    `Course page: ${window.location.origin}/courses/${course.slug}`,
     'Please share the current fees, admissions process, and any remaining course details.',
   ];
   return `https://wa.me/91${phone1}?text=${encodeURIComponent(details.join('\n'))}`;
@@ -38,10 +33,13 @@ function Arrow({ direction = 'up-right' }) {
   return <svg className="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={paths[direction]} /></svg>;
 }
 
+function WhatsAppIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2A9.91 9.91 0 0 0 2.1 11.9c0 1.75.46 3.46 1.34 4.97L2 22l5.28-1.38a9.97 9.97 0 0 0 4.76 1.21h.01A9.93 9.93 0 0 0 22 11.93 9.9 9.9 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.13.82.84-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.4 8.23 8.23 0 0 1 8.23-8.22 8.2 8.2 0 0 1 8.23 8.24 8.23 8.23 0 0 1-8.24 8.23Zm4.5-6.16c-.25-.12-1.47-.72-1.7-.8-.22-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.01-.39.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.41h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.04s.88 2.36 1 2.52c.12.16 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.51.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.57.21-1.06.14-1.18-.06-.12-.22-.19-.47-.31Z" /></svg>;
+}
+
 function Header() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const currentCourse = courseFromPath(pathname);
   return <header className="site-header">
     <div className="topline"><div className="shell topline-inner"><span>Professional safety education in Tanur, Kerala</span><a href={`tel:+91${phone1}`}>Call us: +91 {phone1}</a></div></div>
     <div className="shell nav-inner">
@@ -52,7 +50,7 @@ function Header() {
         <Link to="/#about" onClick={() => setOpen(false)}>About</Link>
         <Link to="/courses" onClick={() => setOpen(false)} className={pathname.startsWith('/courses') ? 'nav-active' : ''}>Courses</Link>
         <Link to="/#contact" onClick={() => setOpen(false)}>Contact</Link>
-        <a className="nav-enquire" href={currentCourse ? courseEnquiryUrl(currentCourse) : whatsApp} target="_blank" rel="noreferrer">Enquire now <Arrow /></a>
+        <a className="nav-enquire" href={whatsApp} target="_blank" rel="noreferrer">Enquire now <Arrow /></a>
       </nav>
     </div>
   </header>;
@@ -71,9 +69,9 @@ function Footer() {
 }
 
 function CourseCard({ course, index }) {
-  return <article className="course-card">
-    <Link to={`/courses/${course.slug}`} className="course-image-link" aria-label={`View ${course.title} details`}><img src={course.image} alt={course.imageAlt} loading="lazy" /><span className="course-number">{String(index + 1).padStart(2, '0')}</span></Link>
-    <div className="course-card-body"><span className="eyebrow">{course.duration ? `${course.duration} · ${course.mode}` : 'Admissions enquiry'}</span><h3><Link to={`/courses/${course.slug}`}>{course.title}</Link></h3><p>{course.summary || 'Contact IISMS for current syllabus, duration, eligibility, and study options.'}</p><div className="course-card-actions"><Link className="text-link" to={`/courses/${course.slug}`}>View details <Arrow /></Link><a className="course-whatsapp" href={courseEnquiryUrl(course)} target="_blank" rel="noreferrer" aria-label={`Enquire about ${course.title} on WhatsApp`}>WhatsApp <Arrow /></a></div></div>
+  return <article id={course.slug} className="course-card">
+    <div className="course-image"><img src={course.image} alt={course.imageAlt} loading="lazy" /><span className="course-number">{String(index + 1).padStart(2, '0')}</span></div>
+    <div className="course-card-body"><span className="eyebrow">{course.duration ? `${course.duration} · ${course.mode}` : 'Admissions enquiry'}</span><h3>{course.title}</h3><p>{course.summary || 'Contact IISMS for current syllabus, duration, eligibility, and study options.'}</p><a className="course-whatsapp" href={courseEnquiryUrl(course)} target="_blank" rel="noreferrer" aria-label={`Enquire about ${course.title} on WhatsApp`}><WhatsAppIcon /> Enquire now</a></div>
   </article>;
 }
 
@@ -82,7 +80,7 @@ function CourseGrid({ linkToAll = false }) {
     <div className="section-heading section-heading-row"><div><span className="eyebrow">Our programmes</span><h2>Courses built for the real world.</h2></div><p>Explore eight paths across workplace safety, HSE, fire safety, and environmental management.</p></div>
     <div className="course-grid">{courses.map((course, index) => <CourseCard key={course.slug} course={course} index={index} />)}</div>
     <p className="image-note">Course photographs are illustrative.</p>
-    {linkToAll && <div className="center-action"><Link className="button button-outline" to="/courses">View all course details <Arrow /></Link></div>}
+    {linkToAll && <div className="center-action"><Link className="button button-outline" to="/courses">Explore all courses <Arrow /></Link></div>}
   </div></section>;
 }
 
@@ -90,7 +88,7 @@ function AdmissionsProgrammes() {
   const programmes = posterProgramSlugs.map((slug) => courses.find((course) => course.slug === slug));
   return <section className="section admissions-section"><div className="shell admissions-grid">
     <div className="admissions-copy"><span className="eyebrow">Admissions open</span><h2>More paths in safety management.</h2><p>Explore the additional programmes announced by IISMS. Contact the institute for current syllabus, duration, eligibility, and study options.</p>
-      <ol className="programme-list">{programmes.map((programme) => <li key={programme.slug}><Link to={`/courses/${programme.slug}`}>{programme.title}<Arrow /></Link></li>)}</ol>
+      <ol className="programme-list">{programmes.map((programme) => <li key={programme.slug}><Link to={`/courses#${programme.slug}`}>{programme.title}<Arrow /></Link></li>)}</ol>
       <Link className="button button-gold" to="/courses">Explore all programmes <Arrow /></Link>
     </div>
     <div className="admissions-poster"><img src="/media/iisms-admissions-programmes.png" alt="IISMS admissions poster listing eight safety and management diploma programmes" loading="lazy" /><span>Official admissions poster supplied by IISMS</span></div>
@@ -136,40 +134,10 @@ function CoursesPage() {
   return <><title>Courses | IISMS Tanur</title><meta name="description" content="Explore safety and management diploma programmes listed by IISMS in Tanur, Kerala." /><main><PageHero variant="courses-page-hero" label="Our programmes" title="Find the safety course that fits your goals." text="Explore the programmes listed by IISMS and contact the institute for current admissions information." /><CourseGrid /><section className="course-note"><div className="shell course-note-inner"><h2>Ready to explore your options?</h2><p>Contact IISMS to discuss programme suitability and current admission details.</p><a className="button button-gold" href={whatsApp} target="_blank" rel="noreferrer">Talk to our team <Arrow /></a></div></section></main></>;
 }
 
-function CourseDetail() {
+function LegacyCourseRedirect() {
   const { slug } = useParams();
-  const course = courses.find((item) => item.slug === slug);
-  useEffect(() => { document.title = course ? `${course.title} | IISMS` : 'Course not found | IISMS'; }, [course]);
-  if (!course) return <NotFound />;
-  const hasOutline = Boolean(course.topics?.length);
-  const relatedCourses = courses.filter((item) => item.slug !== slug).slice(0, 3);
-  const enquiry = courseEnquiryUrl(course);
-  return <>
-    <title>{course.title} | IISMS</title>
-    <meta name="description" content={`Explore ${course.title} at IISMS Tanur and enquire about current admissions.`} />
-    <main>
-      <section className="detail-hero"><div className="shell detail-hero-grid"><div>
-        <Link className="back-link" to="/courses"><Arrow direction="left" /> All courses</Link>
-        <span className="eyebrow">IISMS diploma programme</span>
-        <h1>{course.title}</h1>
-        <p>{course.summary || 'Contact IISMS to learn more about this programme and current admissions.'}</p>
-        <a className="button button-gold" href={enquiry} target="_blank" rel="noreferrer">Enquire about this course <Arrow /></a>
-      </div><img src={course.image} alt={course.imageAlt} /></div></section>
-      <section className="section detail-section"><div className="shell detail-grid"><div>
-        <span className="eyebrow">Programme overview</span>
-        <h2>{hasOutline ? 'What you’ll explore' : 'Get the latest programme details'}</h2>
-        <p>{course.description || 'This programme is listed on the IISMS admissions poster. Please contact the institute for the current syllabus, duration, study mode, and eligibility.'}</p>
-        {hasOutline && <><h3>Key topics</h3><ul className="topic-list">{course.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul></>}
-        <p className="image-note">Course photograph is illustrative.</p>
-      </div><aside className="detail-aside"><h2>At a glance</h2><dl>
-        <div><dt>Duration</dt><dd>{course.duration || 'Confirm with IISMS'}</dd></div>
-        <div><dt>Learning mode</dt><dd>{course.mode || 'Confirm with IISMS'}</dd></div>
-        <div><dt>Eligibility</dt><dd>{course.eligibility || 'Confirm with IISMS'}</dd></div>
-        <div><dt>Location</dt><dd>Tanur, Kerala</dd></div>
-      </dl><a href={`tel:+91${phone1}`} className="button button-navy">Call +91 {phone1} <Arrow /></a><p>Contact the institute for current admissions and further course information.</p></aside></div></section>
-      <section className="related-section"><div className="shell"><div className="section-heading"><span className="eyebrow">Continue exploring</span><h2>Other programmes at IISMS</h2></div><div className="course-grid">{relatedCourses.map((item, index) => <CourseCard key={item.slug} course={item} index={index} />)}</div></div></section>
-    </main>
-  </>;
+  const courseExists = courses.some((course) => course.slug === slug);
+  return <Navigate to={courseExists ? `/courses#${slug}` : '/courses'} replace />;
 }
 
 function RegistrationPage() {
@@ -186,8 +154,6 @@ function ScrollManager() {
 
 function FloatingActions() {
   const [showTop, setShowTop] = useState(() => window.scrollY > 300);
-  const { pathname } = useLocation();
-  const currentCourse = courseFromPath(pathname);
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 300);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -195,14 +161,14 @@ function FloatingActions() {
   }, []);
   return <div className="floating-actions">
     {showTop && <button className="back-top" type="button" aria-label="Back to top" title="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><Arrow direction="up" /></button>}
-    <a className="whatsapp-float" href={currentCourse ? courseEnquiryUrl(currentCourse) : whatsApp} aria-label={currentCourse ? `Enquire about ${currentCourse.title} on WhatsApp` : 'Chat with IISMS on WhatsApp'} title="Chat on WhatsApp" target="_blank" rel="noreferrer">
-      <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="currentColor" d="M12.04 2A9.91 9.91 0 0 0 2.1 11.9c0 1.75.46 3.46 1.34 4.97L2 22l5.28-1.38a9.97 9.97 0 0 0 4.76 1.21h.01A9.93 9.93 0 0 0 22 11.93 9.9 9.9 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.13.82.84-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.4 8.23 8.23 0 0 1 8.23-8.22 8.2 8.2 0 0 1 8.23 8.24 8.23 8.23 0 0 1-8.24 8.23Zm4.5-6.16c-.25-.12-1.47-.72-1.7-.8-.22-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.01-.39.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.41h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.04s.88 2.36 1 2.52c.12.16 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.51.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.57.21-1.06.14-1.18-.06-.12-.22-.19-.47-.31Z" /></svg>
+    <a className="whatsapp-float" href={whatsApp} aria-label="Chat with IISMS on WhatsApp" title="Chat on WhatsApp" target="_blank" rel="noreferrer">
+      <WhatsAppIcon />
     </a>
   </div>;
 }
 
 function App() {
-  return <BrowserRouter><ScrollManager /><a className="skip-link" href="#main-content">Skip to content</a><Header /><div id="main-content"><Routes><Route path="/" element={<Home />} /><Route path="/courses" element={<CoursesPage />} /><Route path="/courses/:slug" element={<CourseDetail />} /><Route path="/registration" element={<RegistrationPage />} /><Route path="*" element={<NotFound />} /></Routes></div><Footer /><FloatingActions /></BrowserRouter>;
+  return <BrowserRouter><ScrollManager /><a className="skip-link" href="#main-content">Skip to content</a><Header /><div id="main-content"><Routes><Route path="/" element={<Home />} /><Route path="/courses" element={<CoursesPage />} /><Route path="/courses/:slug" element={<LegacyCourseRedirect />} /><Route path="/registration" element={<RegistrationPage />} /><Route path="*" element={<NotFound />} /></Routes></div><Footer /><FloatingActions /></BrowserRouter>;
 }
 
 export default App;
