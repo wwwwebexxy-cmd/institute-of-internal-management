@@ -28,7 +28,15 @@ function courseEnquiryUrl(course) {
   return `https://wa.me/91${phone1}?text=${encodeURIComponent(details.join('\n'))}`;
 }
 
-function Arrow() { return <span aria-hidden="true">↗</span>; }
+function Arrow({ direction = 'up-right' }) {
+  const paths = {
+    'up-right': 'M6 18 18 6M8 6h10v10',
+    down: 'M12 5v14m-6-6 6 6 6-6',
+    left: 'M19 12H5m6-6-6 6 6 6',
+    up: 'M12 19V5m-6 6 6-6 6 6',
+  };
+  return <svg className="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={paths[direction]} /></svg>;
+}
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -110,7 +118,7 @@ function LoopingVideo() {
 
 function Home() {
   return <><title>IISMS | Safety Management Studies in Tanur, Kerala</title><meta name="description" content="Explore eight safety and management diploma programmes at IISMS in Tanur, Kerala." /><main>
-    <section className="hero" id="home"><div className="hero-copy"><div className="hero-copy-inner"><span className="eyebrow hero-eyebrow"><span className="gold-line"></span> Established 2026 · Tanur, Kerala</span><h1>Build a safer future.<br /><em>Start with the right skills.</em></h1><p>Professional training across workplace safety, HSE, fire safety, and environmental management for aspiring careers in India and abroad.</p><div className="hero-actions"><Link className="button button-gold" to="/courses">Explore courses <Arrow /></Link><Link className="hero-secondary" to="/#about">Discover IISMS <span aria-hidden="true">↓</span></Link></div></div></div><div className="hero-photo"><img src="/media/hero-training.jpg" alt="Safety trainees learning with an instructor in an industrial training setting" /><div className="hero-photo-label"><strong>Learn. Practise. Progress.</strong><span>Safety skills for tomorrow’s workplaces</span></div></div></section>
+    <section className="hero" id="home"><div className="hero-copy"><div className="hero-copy-inner"><span className="eyebrow hero-eyebrow"><span className="gold-line"></span> Established 2026 · Tanur, Kerala</span><h1>Build a safer future.<br /><em>Start with the right skills.</em></h1><p>Professional training across workplace safety, HSE, fire safety, and environmental management for aspiring careers in India and abroad.</p><div className="hero-actions"><Link className="button button-gold" to="/courses">Explore courses <Arrow /></Link><Link className="hero-secondary" to="/#about">Discover IISMS <Arrow direction="down" /></Link></div></div></div><div className="hero-photo"><img src="/media/hero-training.jpg" alt="Safety trainees learning with an instructor in an industrial training setting" /><div className="hero-photo-label"><strong>Learn. Practise. Progress.</strong><span>Safety skills for tomorrow’s workplaces</span></div></div></section>
     <div className="quick-facts"><div className="shell quick-facts-inner"><span><strong>08</strong> Listed programmes</span><span><strong>01</strong> Institute in Tanur</span><span><strong>07</strong> Days open each week</span><span><strong>2026</strong> Established in Tanur</span></div></div>
     <section id="about" className="section about-section"><div className="shell about-grid"><div className="about-visual"><div className="about-visual-photo"><img src="/media/health-safety.jpg" alt="Instructor guiding safety students through an equipment inspection" loading="lazy" /></div><div className="about-stamp"><span>SKILLS THAT<br />MATTER</span><strong>IISMS</strong></div></div><div className="about-copy"><span className="eyebrow">About the institute</span><h2>Education with a practical purpose.</h2><p className="lead">Institute of International Safety Management Studies (IISMS) is a professional training and skill development institute established in 2026 at Moolakkal, Tanur, Malappuram District, Kerala.</p><p>We aim to bridge the gap between academic education and workplace requirements through career oriented training. Our programmes support students, freshers, job seekers, and working professionals who want to strengthen their knowledge, technical competence, and employability in India and abroad, particularly in Gulf countries.</p><p>At IISMS, learning is about building knowledge, confidence, and practical skills that can be used in the professional world.</p><Link className="text-link" to="/courses">Find your programme <Arrow /></Link></div></div></section>
     <section className="promise-section"><div className="shell promise-grid"><div><span className="eyebrow">Why IISMS</span><h2>From classroom learning to workplace readiness.</h2></div><div className="promise-items"><article><span>01</span><h3>Career oriented learning</h3><p>Course topics that connect safety principles with day to day industry needs.</p></article><article><span>02</span><h3>Practical awareness</h3><p>Build confidence around risk assessment, protective equipment, and safe work systems.</p></article><article><span>03</span><h3>Talk to our team</h3><p>Get the latest syllabus, duration, study mode, and admission details for your chosen course.</p></article></div></div></section>
@@ -141,7 +149,7 @@ function CourseDetail() {
     <meta name="description" content={`Explore ${course.title} at IISMS Tanur and enquire about current admissions.`} />
     <main>
       <section className="detail-hero"><div className="shell detail-hero-grid"><div>
-        <Link className="back-link" to="/courses">← All courses</Link>
+        <Link className="back-link" to="/courses"><Arrow direction="left" /> All courses</Link>
         <span className="eyebrow">IISMS diploma programme</span>
         <h1>{course.title}</h1>
         <p>{course.summary || 'Contact IISMS to learn more about this programme and current admissions.'}</p>
@@ -186,7 +194,7 @@ function FloatingActions() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   return <div className="floating-actions">
-    {showTop && <button className="back-top" type="button" aria-label="Back to top" title="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>↑</button>}
+    {showTop && <button className="back-top" type="button" aria-label="Back to top" title="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><Arrow direction="up" /></button>}
     <a className="whatsapp-float" href={currentCourse ? courseEnquiryUrl(currentCourse) : whatsApp} aria-label={currentCourse ? `Enquire about ${currentCourse.title} on WhatsApp` : 'Chat with IISMS on WhatsApp'} title="Chat on WhatsApp" target="_blank" rel="noreferrer">
       <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="currentColor" d="M12.04 2A9.91 9.91 0 0 0 2.1 11.9c0 1.75.46 3.46 1.34 4.97L2 22l5.28-1.38a9.97 9.97 0 0 0 4.76 1.21h.01A9.93 9.93 0 0 0 22 11.93 9.9 9.9 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.13.82.84-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.4 8.23 8.23 0 0 1 8.23-8.22 8.2 8.2 0 0 1 8.23 8.24 8.23 8.23 0 0 1-8.24 8.23Zm4.5-6.16c-.25-.12-1.47-.72-1.7-.8-.22-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.01-.39.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.41h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.04s.88 2.36 1 2.52c.12.16 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.51.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.57.21-1.06.14-1.18-.06-.12-.22-.19-.47-.31Z" /></svg>
     </a>
