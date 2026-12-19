@@ -1,0 +1,6 @@
+# Local build and verification files
+tmp/
+dist/
+react-app/dist/
+node_modules/
+react-app/node_modules/
