@@ -65,15 +65,14 @@ function Footer() {
 function CourseCard({ course, index }) {
   return <article className="course-card">
     <Link to={`/courses/${course.slug}`} className="course-image-link" aria-label={`View ${course.title} details`}><img src={course.image} alt={course.imageAlt} loading="lazy" /><span className="course-number">{String(index + 1).padStart(2, '0')}</span></Link>
-    <div className="course-card-body"><span className="eyebrow">{course.duration ? `${course.duration} · ${course.mode}` : 'Admissions enquiry'}</span><h3><Link to={`/courses/${course.slug}`}>{course.title}</Link></h3><p>{course.summary || 'Contact IISMS for current syllabus, duration, eligibility, and study options.'}</p><Link className="text-link" to={`/courses/${course.slug}`}>Explore course <Arrow /></Link></div>
+    <div className="course-card-body"><span className="eyebrow">{course.duration ? `${course.duration} · ${course.mode}` : 'Admissions enquiry'}</span><h3><Link to={`/courses/${course.slug}`}>{course.title}</Link></h3><p>{course.summary || 'Contact IISMS for current syllabus, duration, eligibility, and study options.'}</p><div className="course-card-actions"><Link className="text-link" to={`/courses/${course.slug}`}>View details <Arrow /></Link><a className="course-whatsapp" href={courseEnquiryUrl(course)} target="_blank" rel="noreferrer" aria-label={`Enquire about ${course.title} on WhatsApp`}>WhatsApp <Arrow /></a></div></div>
   </article>;
 }
 
-function CourseGrid({ linkToAll = false, featured = false }) {
-  const visibleCourses = featured ? courses.slice(0, 3) : courses;
+function CourseGrid({ linkToAll = false }) {
   return <section id="courses" className="section courses-section"><div className="shell">
     <div className="section-heading section-heading-row"><div><span className="eyebrow">Our programmes</span><h2>Courses built for the real world.</h2></div><p>Explore eight paths across workplace safety, HSE, fire safety, and environmental management.</p></div>
-    <div className="course-grid">{visibleCourses.map((course, index) => <CourseCard key={course.slug} course={course} index={index} />)}</div>
+    <div className="course-grid">{courses.map((course, index) => <CourseCard key={course.slug} course={course} index={index} />)}</div>
     <p className="image-note">Course photographs are illustrative.</p>
     {linkToAll && <div className="center-action"><Link className="button button-outline" to="/courses">View all course details <Arrow /></Link></div>}
   </div></section>;
@@ -115,7 +114,7 @@ function Home() {
     <div className="quick-facts"><div className="shell quick-facts-inner"><span><strong>08</strong> Listed programmes</span><span><strong>01</strong> Institute in Tanur</span><span><strong>07</strong> Days open each week</span><span><strong>2026</strong> Established in Tanur</span></div></div>
     <section id="about" className="section about-section"><div className="shell about-grid"><div className="about-visual"><div className="about-visual-photo"><img src="/media/health-safety.jpg" alt="Instructor guiding safety students through an equipment inspection" loading="lazy" /></div><div className="about-stamp"><span>SKILLS THAT<br />MATTER</span><strong>IISMS</strong></div></div><div className="about-copy"><span className="eyebrow">About the institute</span><h2>Education with a practical purpose.</h2><p className="lead">Institute of International Safety Management Studies (IISMS) is a professional training and skill development institute established in 2026 at Moolakkal, Tanur, Malappuram District, Kerala.</p><p>We aim to bridge the gap between academic education and workplace requirements through career oriented training. Our programmes support students, freshers, job seekers, and working professionals who want to strengthen their knowledge, technical competence, and employability in India and abroad, particularly in Gulf countries.</p><p>At IISMS, learning is about building knowledge, confidence, and practical skills that can be used in the professional world.</p><Link className="text-link" to="/courses">Find your programme <Arrow /></Link></div></div></section>
     <section className="promise-section"><div className="shell promise-grid"><div><span className="eyebrow">Why IISMS</span><h2>From classroom learning to workplace readiness.</h2></div><div className="promise-items"><article><span>01</span><h3>Career oriented learning</h3><p>Course topics that connect safety principles with day to day industry needs.</p></article><article><span>02</span><h3>Practical awareness</h3><p>Build confidence around risk assessment, protective equipment, and safe work systems.</p></article><article><span>03</span><h3>Talk to our team</h3><p>Get the latest syllabus, duration, study mode, and admission details for your chosen course.</p></article></div></div></section>
-    <CourseGrid featured linkToAll />
+    <CourseGrid linkToAll />
     <AdmissionsProgrammes />
     <section className="section film-section"><div className="shell film-grid"><div className="film-copy"><span className="eyebrow">See IISMS</span><h2>A closer look at your learning journey.</h2><p>Explore the institute, its learning environment, and the world of safety education in this short introduction.</p><a className="text-link" href={whatsApp} target="_blank" rel="noreferrer">Ask us about admissions <Arrow /></a></div><div className="film-frame"><LoopingVideo /></div></div></section>
     <section className="registration-band"><div className="shell registration-band-inner"><div><span className="eyebrow">Registered institute</span><h2>Learn more about IISMS registration.</h2><p>View the local institution registration and Udyam certificate supplied by IISMS.</p></div><Link className="button button-gold" to="/registration">View documents <Arrow /></Link></div></section>
@@ -123,10 +122,10 @@ function Home() {
   </main></>;
 }
 
-function PageHero({ label, title, text }) { return <section className="page-hero"><div className="shell"><span className="eyebrow">{label}</span><h1>{title}</h1><p>{text}</p></div></section>; }
+function PageHero({ label, title, text, variant = '' }) { return <section className={`page-hero ${variant}`}><div className="shell"><span className="eyebrow">{label}</span><h1>{title}</h1><p>{text}</p></div></section>; }
 
 function CoursesPage() {
-  return <><title>Courses | IISMS Tanur</title><meta name="description" content="Explore safety and management diploma programmes listed by IISMS in Tanur, Kerala." /><main><PageHero label="Our programmes" title="Find the safety course that fits your goals." text="Explore the programmes listed by IISMS and contact the institute for current admissions information." /><CourseGrid /><section className="course-note"><div className="shell course-note-inner"><h2>Ready to explore your options?</h2><p>Contact IISMS to discuss programme suitability and current admission details.</p><a className="button button-gold" href={whatsApp} target="_blank" rel="noreferrer">Talk to our team <Arrow /></a></div></section></main></>;
+  return <><title>Courses | IISMS Tanur</title><meta name="description" content="Explore safety and management diploma programmes listed by IISMS in Tanur, Kerala." /><main><PageHero variant="courses-page-hero" label="Our programmes" title="Find the safety course that fits your goals." text="Explore the programmes listed by IISMS and contact the institute for current admissions information." /><CourseGrid /><section className="course-note"><div className="shell course-note-inner"><h2>Ready to explore your options?</h2><p>Contact IISMS to discuss programme suitability and current admission details.</p><a className="button button-gold" href={whatsApp} target="_blank" rel="noreferrer">Talk to our team <Arrow /></a></div></section></main></>;
 }
 
 function CourseDetail() {
