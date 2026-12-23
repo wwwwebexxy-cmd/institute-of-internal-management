@@ -3,7 +3,7 @@
 export const courses = [
   {
     slug: 'occupational-health-and-safety',
-    title: 'Diploma in Occupational Health and Safety',
+    title: 'Diploma in Occupational Health Safety & Environment',
     image: '/media/occupational-safety.jpg',
     imageAlt: 'Illustrative occupational safety training with protective equipment',
   },
